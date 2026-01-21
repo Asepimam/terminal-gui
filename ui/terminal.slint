@@ -1,0 +1,43 @@
+import { VerticalBox } from "std-widgets.slint";
+
+export component TerminalWindow inherits Window {
+    title: "Terminal Emulator";
+    preferred-width: 1200px;
+    preferred-height: 700px;
+    background: #1a1b26;
+
+    in-out property <string> screen: "";
+    
+    callback key-input(string);
+
+    root_focus := FocusScope {
+        width: 100%;
+        height: 100%;
+        
+        terminal-text := Text {
+            x: 5px;
+            y: 5px;
+            width: parent.width - 10px;
+            height: parent.height - 10px;
+            text: root.screen;
+            font-size: 13px;
+            color: #c0caf5;
+            horizontal-alignment: left;
+            vertical-alignment: top;
+            wrap: no-wrap;
+            overflow: clip;
+        }
+        
+        key-pressed(event) => {
+            if (event.text != "") {
+                root.key-input(event.text);
+                return accept;
+            }
+            return reject;
+        }
+    }
+
+    init => {
+        root_focus.focus();
+    }
+}
